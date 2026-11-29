@@ -1,37 +1,33 @@
 class Solution {
     public int largestRectangleArea(int[] heights) {
-        int height = 0;
+        // Optimal One
+
         int n = heights.length;
-
+        int maxElement = Integer.MIN_VALUE;
         Stack<Integer> stack = new Stack<>();
-
-        int pse = 0;
         int nse = 0;
-
-        int max = Integer.MIN_VALUE;
+        int pse = 0;
 
         for(int i=0;i<n;i++) {
             while(!stack.isEmpty()  &&  heights[stack.peek()] > heights[i]) {
                 int element = stack.pop();
-
                 nse = i;
                 pse = stack.isEmpty() ? -1 : stack.peek();
 
-                max = Math.max(max, heights[element] * (nse - pse - 1));
+                maxElement = Math.max(maxElement , heights[element] * (nse - pse - 1));
             }
 
             stack.push(i);
         }
 
         while(!stack.isEmpty()) {
-            int element = stack.pop();
-
             nse = n;
+            int element = stack.pop();
             pse = stack.isEmpty() ? -1 : stack.peek();
 
-            max = Math.max(max, heights[element] * (nse - pse - 1));
+            maxElement = Math.max(maxElement , (nse - pse - 1) * heights[element]);
         }
 
-        return max;
+        return maxElement;
     }
 }
