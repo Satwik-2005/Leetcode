@@ -3,7 +3,7 @@
 Track your progress on the Curated 100hrs Advanced DSA interview preparation list.
 
 ## Progress
-- **Completed:** 7 / 65 (10.8%)
+- **Completed:** 8 / 65 (12.3%)
 
 ---
 
@@ -97,7 +97,7 @@ Track your progress on the Curated 100hrs Advanced DSA interview preparation lis
 - [ ] Daily Temperatures
 - [ ] Final Prices With a Special Discount in a Shop
 - [ ] 132 Pattern
-- [ ] Largest Rectangle in Histogram
+- [x] [Largest Rectangle in Histogram](./Java/Hard/84. Largest Rectangle in Histogram/)
 - [ ] Trapping Rain Water
 
 ### 📂 Module  2.6: Stack Design & History Simu
