@@ -3,7 +3,7 @@
 Track your progress on the Curated 100hrs DSA core interview preparation list.
 
 ## Progress
-- **Completed:** 11 / 238 (4.6%)
+- **Completed:** 12 / 238 (5.0%)
 
 ---
 
@@ -269,7 +269,7 @@ Track your progress on the Curated 100hrs DSA core interview preparation list.
 ### 📂 PART  5: INTENTIONAL FAILURE ZONE Maximu
 - [ ] brute force
 - [ ] Count Submatrices with All Ones
-- [ ] Maximal Rectangle
+- [x] [Maximal Rectangle](./Java/Hard/85. Maximal Rectangle/)
 - [ ] Number of Islands
 
 ### 📂 PART  1: LINKED LISTS Topics Covered: 1.
