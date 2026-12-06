@@ -3,7 +3,7 @@
 Track your progress on the Grind 100 coding interview preparation list.
 
 ## Progress
-- **Completed:** 22 / 100 (22.0%)
+- **Completed:** 23 / 100 (23.0%)
 
 ---
 
@@ -50,7 +50,7 @@ Track your progress on the Grind 100 coding interview preparation list.
 - [ ] Remove Nth Node From End of List
 - [ ] Intersection of Two Linked Lists
 - [ ] Add Two Numbers
-- [ ] Copy List with Random Pointer
+- [x] [Copy List with Random Pointer](./Java/Medium/138. Copy List with Random Pointer/)
 - [ ] LRU Cache
 - [ ] Sort List
 - [ ] Merge k Sorted Lists
