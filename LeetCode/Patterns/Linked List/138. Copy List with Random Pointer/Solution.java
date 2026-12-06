@@ -14,53 +14,30 @@ class Node {
 */
 
 class Solution {
+    public Node copyRandomList(Node head) {
+        // Brute Force
 
-    static Node createNextNode(Node head) {
-        Node dummy = new Node(-1);
-        Node res = dummy;
+        if(head == null)
+            return null;
+
+        Map<Node,Node> map = new HashMap<>();
         Node temp = head;
 
         while(temp != null) {
-            res.next = temp.next;
-            temp.next = temp.next.next;
-            res = res.next;
+            Node newNode = new Node(temp.val);
+            map.put(temp , newNode);
             temp = temp.next;
         }
 
-        return dummy.next;
-    }
-
-    static void createRandom(Node head) {
-        Node temp = head;
+        temp = head;
 
         while(temp != null) {
-            Node copyNode = temp.next;
-            
-            if(temp.random != null)
-                copyNode.random = temp.random.next;
-            else
-                copyNode.random = null;
-
-            temp = temp.next.next;
+            Node copyNode = map.get(temp);
+            copyNode.next = map.get(temp.next);
+            copyNode.random = map.get(temp.random);
+            temp = temp.next;
         }
-    }
 
-    static void createAClone(Node head) {
-        Node temp = head;
-
-        while(temp != null) {
-            Node copyNode = new Node(temp.val);
-            copyNode.next = temp.next;
-            temp.next = copyNode;
-            temp = temp.next.next;
-        }
-    }
-
-    public Node copyRandomList(Node head) {
-        // Optimal Path
-
-        createAClone(head);
-        createRandom(head);
-        return createNextNode(head);
+        return map.get(head);
     }
 }
