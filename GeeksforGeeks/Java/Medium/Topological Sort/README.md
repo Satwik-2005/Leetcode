@@ -5,7 +5,7 @@
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-orange) ![Language](https://img.shields.io/badge/Language-Java-blue)
 
 ### 💡 Tags
-Graph, topological-sort
+Graph, Topological Sort
 
 ### 🚀 Performance
 - **Runtime:** Successfully Evaluated
@@ -15,16 +15,16 @@ Graph, topological-sort
 
 ### 📜 Problem Description
 
-Given a Directed Acyclic Graph (DAG) with  **V** vertices numbered from 0 to V - 1 and  **E** directed edges represented by a 2D array  **edges[][]** , where edges[i] = [u, v] denotes a directed edge from vertex u to vertex v, return a topological ordering of all the vertices.
+Given a Directed Acyclic Graph (DAG) with  **V**  vertices numbered from 0 to V - 1, represented by an adjacency list  **adj[][]** , return a topological ordering of its vertices.
 
-A topological ordering is a linear ordering of the vertices such that for every directed edge u -> v, vertex u appears before vertex v in the ordering.
+A topological ordering is a linear ordering of vertices such that for every directed edge u -> v, vertex u appears before vertex v in the ordering.
 
-**Note:** As there are multiple Topological orders possible, you may return any of them. If your returned Topological sort is correct then the output will be true else false.
+**Note:** Multiple valid topological orderings may exist. Any valid ordering is accepted. The output is true if the returned ordering is valid; otherwise, it is false.
 
 **Examples:**
 
 ```
-Input: V = 4, E = 3, edges[][] = [[3, 0], [1, 0], [2, 0]]
+Input: adj[][] = [[], [0], [0], [0]]
 
 Output: true
 Explanation: The output true denotes that the order is valid. Few valid Topological orders for the given graph are:
@@ -34,15 +34,10 @@ Explanation: The output true denotes that the order is valid. Few valid Topologi
 ```
 
 ```
-Input: V = 6, E = 6, edges[][] = [[1, 3], [2, 3], [4, 1], [4, 0], [5, 0], [5, 2]]
+Input: adj[][] = [[], [3], [3], [], [1, 0], [0, 2]]
 
 Output: true
 Explanation: The output true denotes that the order is valid. Few valid Topological orders for the graph are:
 [4, 5, 0, 1, 2, 3]
 [5, 2, 4, 0, 1, 3]
 ```
-
-**Constraints:** 
-2  ≤  V  ≤  5 x 103
-1  ≤  E = edges.size()  ≤  min[105, (V * (V - 1)) / 2]
-0 ≤ edges[i][0], edges[i][1] < V
