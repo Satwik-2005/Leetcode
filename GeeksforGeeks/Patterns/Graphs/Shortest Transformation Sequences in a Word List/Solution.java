@@ -1,63 +1,54 @@
 class Solution {
-    public ArrayList<ArrayList<String>> findSequences(String[] words, String start,
-                                                      String end) {
-        // code here
-        Set<String> set = new HashSet<>();
-        Queue<ArrayList<String>> queue = new LinkedList<>();
+    public ArrayList<ArrayList<String>> findSequences(String[] words, String s, String e) {
+        Set<String> uniqueWords = new HashSet<>(Arrays.asList(words));
+
         ArrayList<String> list = new ArrayList<>();
         ArrayList<String> usedOnLevel = new ArrayList<>();
-        
-        int len = words.length;
-        
-        for(int i=0;i<len;i++)
-            set.add(words[i]);
-            
-        list.add(start);
-        queue.offer(list);
-        usedOnLevel.add(start);
-        
+        Queue<ArrayList<String>> queue = new LinkedList<>();
+
+        list.add(s);
+        queue.add(list);
+        usedOnLevel.add(s);
+
         int level = 0;
-        ArrayList<ArrayList<String>> answer = new ArrayList<>();
-        
-        while(!queue.isEmpty()) {
+        ArrayList<ArrayList<String>> ans = new ArrayList<>();
+
+        while (!queue.isEmpty()) {
             ArrayList<String> vector = queue.poll();
-            
-            if(vector.size() > level) {
-                level += 1;
-                
-                for(String it : usedOnLevel)
-                    set.remove(it);
+
+            if (vector.size() > level) {
+                level = vector.size();
+                for (String word : usedOnLevel) {
+                    uniqueWords.remove(word);
+                }
+                usedOnLevel.clear();
             }
-            
+
             String word = vector.get(vector.size() - 1);
-            
-            if(word.equals(end)) {
-                if(answer.size() == 0) 
-                    answer.add(vector);
-                    
-                else if(answer.get(0).size() == vector.size())
-                    answer.add(vector);
+
+            if (word.equals(e)) {
+                if (ans.size() == 0 || ans.get(0).size() == vector.size()) {
+                    ans.add(vector);
+                }
             }
-            
-            for(int i=0;i<word.length();i++) {
-                for(char ch='a';ch <= 'z';ch++) {
-                    char[] replacedWord = word.toCharArray();
-                    replacedWord[i] = ch;
-                    String replace = new String(replacedWord);
-                    
-                    if(set.contains(replace) == true) {
-                        vector.add(replace);
+
+            for (int i = 0; i < word.length(); i++) {
+                for (char ch = 'a'; ch <= 'z'; ch++) {
+                    char[] replacedCharArray = word.toCharArray();
+                    replacedCharArray[i] = ch;
+                    String replacedString = new String(replacedCharArray);
+
+                    if (uniqueWords.contains(replacedString)) {
+                        vector.add(replacedString);
                         ArrayList<String> temp = new ArrayList<>(vector);
-                        
                         queue.add(temp);
-                        usedOnLevel.add(replace);
-                        
+                        usedOnLevel.add(replacedString);
                         vector.remove(vector.size() - 1);
                     }
                 }
             }
         }
-        
-        return answer;
+
+        return ans;
     }
 }
