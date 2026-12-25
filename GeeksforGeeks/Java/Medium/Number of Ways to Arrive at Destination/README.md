@@ -15,38 +15,30 @@ Graph, Shortest Path
 
 ### 📜 Problem Description
 
-Given an undirected weighted graph with  **V**  vertices numbered from 0 to V-1 and  **E**  edges, represented as a 2D array  **edges[][]** , where edges[i] = [ui, vi, timei] means that there is an undirected edge between nodes ui and vi that takes timei minutes to reach.
+Given an undirected weighted graph with V vertices numbered from  **0**  to  **V - 1** , represented by an adjacency list  **adj[][][]** , where each adj[u] contains pairs [v, t] indicating an edge between vertices u and v with travel time t.
 
-Return in how many ways you can travel from node 0 to node V - 1 in the shortest amount of time.
+Find the number of distinct paths from vertex 0 to vertex V - 1 that have the minimum total travel time. Return 0 if vertex V - 1 is unreachable from vertex 0.
 
 **Examples:**
 
 ```
-Input: V = 4, edges[][] = [[0, 1, 2], [1, 2, 3], [0, 3, 5], [1, 3, 3], [2, 3, 4]]
+Input: adj[][][] = [[[1, 2], [3, 5]], [[0, 2], [2, 3], [3, 3]], [[1, 3], [3, 4]], [[0, 5], [1, 3], [2, 4]]]
     
 Output: 2
-Explanation: The shortest path from 0 to 3 is 5.
-Two ways to reach 3 in 5 minutes are:
+Explanation: The minimum time to reach vertex 3 from vertex 0 is 5.
+Two paths achieve this minimum time:
 0 -> 3
 0 -> 1 -> 3
 ```
 
 ```
-Input: V = 6, edges[][] = [[0, 2, 3], [0, 4, 2], [0, 5, 7], [2, 3, 1], [2, 5, 5], [5, 3, 3], [5, 1, 4], [1, 4, 1], [4, 5, 5]]
+Input: adj[][][] = [[[2, 3], [4, 2], [5, 7]], [[5, 4], [4, 1]], [[0, 3], [3, 1], [5, 5]], [[2, 1], [5, 3]], [[0, 2], [1, 1], [5, 5]], [[0, 7], [2, 5], [3, 3], [1, 4], [4, 5]]]
     
 Output: 4
-Explanation: The shortest path from 0 to 5 is 7.
-Four ways to reach 5 in 7 minutes are:
+Explanation: The minimum time to reach vertex 5 from vertex 0 is 7.
+Four paths achieve this minimum time:
 0 -> 5
 0 -> 4 -> 5
 0 -> 4 -> 1 -> 5
 0 -> 2 -> 3 -> 5
 ```
-
-**Constraints:**
-
-1 ≤ V ≤ 200
-V - 1 ≤ edges.size() ≤ V * (V - 1) / 2
-0 ≤ ui, vi ≤ V - 1
-1 ≤ timei ≤ 105
-ui != vi
