@@ -1,11 +1,14 @@
+// User function template for JAVA
+
 class Solution {
-    public int minSubarraySum(int[] arr) {
-        int curr = arr[0];
-        int ans = arr[0];
-        for (int i = 1; i < arr.length; i++) {
-            curr = Math.min(arr[i], curr + arr[i]);
-            ans = Math.min(ans, curr);
-        }
-        return ans;
+    public void floydWarshall(int[][] dist) {
+        // Code here
+        int n = dist.length;
+
+        for(int k=0;k<n;k++)
+            for(int i=0;i<n;i++)
+                for(int j=0;j<n;j++)
+                    if(dist[i][k] != (int)1e8 && dist[k][j] != (int)1e8)
+                        dist[i][j] = Math.min(dist[i][j] , dist[i][k] + dist[k][j]);
     }
 }
