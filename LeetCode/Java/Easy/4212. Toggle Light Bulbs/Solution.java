@@ -17,6 +17,7 @@ class Solution {
                 list.add(key);
         }
 
+        Collections.sort(list);
         return list;
     }
 }
