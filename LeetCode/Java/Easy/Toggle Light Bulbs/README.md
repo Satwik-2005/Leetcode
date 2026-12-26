@@ -1,6 +1,6 @@
 # 📝 Toggle Light Bulbs (LeetCode)
 
-🔗 [Problem Link](https://leetcode.com/problems/toggle-light-bulbs)
+🔗 [Problem Link](https://leetcode.com/problems/toggle-light-bulbs/?envType=daily-question&envId=2026-12-26)
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Easy-brightgreen) ![Language](https://img.shields.io/badge/Language-Java-blue)
 
