@@ -8,8 +8,8 @@
 Database
 
 ### 🚀 Performance
-- **Runtime:** N/A
-- **Memory:** N/A
+- **Runtime:** 539 ms
+- **Memory:** 0B
 
 ---
 
@@ -31,7 +31,7 @@ This table contains information about the temperature on a certain day.
 
 ```
 
-Write a solution to find all dates'  `id`  with higher temperatures compared to its previous dates (yesterday).
+Write a solution to find all dates'  `id`  with higher temperatures compared to its previous calendar dates (yesterday).
 
 Return the result table in  **any order** .
 
