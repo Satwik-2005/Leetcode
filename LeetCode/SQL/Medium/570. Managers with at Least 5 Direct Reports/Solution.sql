@@ -1,6 +1,7 @@
 # Write your MySQL query statement below
-SELECT DISTINCT emp.name
+SELECT emp.name
 FROM Employee emp
-LEFT JOIN EMployee e
+INNER JOIN Employee e
 ON emp.id = e.managerID
-WHERE e.managerId >= 5;
+GROUP BY emp.name, emp.id
+HAVING COUNT(e.id) >= 5;
