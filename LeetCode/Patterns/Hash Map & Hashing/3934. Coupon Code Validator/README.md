@@ -9,7 +9,7 @@ Array, Hash Table, String, Sorting
 
 ### 🚀 Performance
 - **Runtime:** 21 ms
-- **Memory:** 47.4 MB
+- **Memory:** 47.6 MB
 
 ---
 
