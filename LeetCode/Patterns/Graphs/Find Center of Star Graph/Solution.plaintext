@@ -1,0 +1,14 @@
+                return i;
+            }
+            if (adj.get(i).size() == edges.length) {
+        for (int i = 1; i <= totalNodes; i++) {
+        // The center node is connected to every other node (edges.length neighbors)
+
+        }
+        }
+
+        return -1;
+    }
+            adj.get(edge[1]).add(edge[0]);
+            adj.get(edge[0]).add(edge[1]);
+        for (int[] edge : edges) {
