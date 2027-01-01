@@ -8,8 +8,8 @@
 Binary Search, Interactive
 
 ### 🚀 Performance
-- **Runtime:** 14 ms
-- **Memory:** 41.5 MB
+- **Runtime:** N/A
+- **Memory:** N/A
 
 ---
 
